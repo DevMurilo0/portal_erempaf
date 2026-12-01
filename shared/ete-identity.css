@@ -35,3 +35,68 @@
 @media(max-width:680px){.highlight-art{padding-top:24px}.highlight-art img{width:min(56%,220px)}.highlight-art.art-text{padding-top:32px}.highlight-carousel .main-highlight__overlay h2{font-size:clamp(20px,5.5vw,29px)}.news-card .news-art{height:100%;min-height:100px;font-size:14px}.news-card .news-art img{width:100%;max-width:100px}}
 
 .news-date{display:block;color:#526581;font-size:11px;font-weight:700;margin-bottom:6px}
+
+/* Contatos institucionais e cursos */
+.institutional-header__inner {gap:clamp(14px,2vw,30px)}
+.school-brand {flex:1 1 auto; min-width:0}
+.school-brand strong {font-size:clamp(21px,2.65vw,36px)}
+.header-side {min-width:155px;padding-left:16px;flex:0 0 auto}
+.header-contact-area {flex:0 0 auto}
+.school-contacts {display:flex;align-items:center;gap:12px}
+.school-contacts a {display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;min-width:0}
+.school-contacts a:hover span {text-decoration:underline}
+.school-contacts a:focus-visible {outline:2px solid #f0d35e;outline-offset:4px}
+.school-contacts img {width:30px;height:30px;object-fit:contain;flex:none}
+.school-contacts--header a {flex-direction:column;text-align:center;color:white;gap:4px}
+.school-contacts--header a>span {font:600 10px/1.25 system-ui,sans-serif}
+.school-contacts--header a small {display:block;color:#bac8dd;font:400 9px/1.2 system-ui,sans-serif}
+.school-courses {display:grid;gap:5px;margin-top:5px}
+.school-brand .school-courses__label {display:block;color:#b6c9e4;font:700 9px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.school-courses__list {display:flex;flex-wrap:wrap;gap:5px 12px}
+.school-brand .school-courses__list>span {display:inline-flex;align-items:center;gap:5px;color:#fff;font:600 11px/1.35 system-ui,sans-serif}
+.school-courses__list svg {width:15px;height:15px;color:#f0d35e;flex:none}
+.footer-school--v2>div {min-width:0}
+.footer-school--v2 .school-contacts--footer {display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:10px}
+.school-contacts--footer a {color:#dbe4f2}
+.footer-school--v2 .school-contacts--footer a>span {font-size:12px;line-height:1.2}
+.footer-school--v2 .school-contacts--footer small {display:block;font-size:10px}
+.footer-school--v2 .school-contacts img {width:25px;height:25px}
+.contato-card .contato-icon-wrap {background:transparent}
+.contato-card .contato-icon-wrap img {width:36px;height:36px;object-fit:contain}
+@media(max-width:1050px){.header-side {display:none}}
+@media(max-width:680px){.institutional-header__inner {flex-wrap:wrap;gap:12px}.school-brand{flex:1 1 100%}.school-brand strong{font-size:clamp(19px,5vw,25px)}.header-contact-area {width:100%;border-top:1px solid #ffffff26;padding-top:10px}.school-contacts--header {justify-content:flex-start;gap:18px}.school-contacts--header a {flex-direction:row;text-align:left}.school-contacts--header img{width:24px;height:24px}.school-brand .school-courses__list>span{font-size:10px}}
+/* Destaques: controles sobrepostos e mídia fotográfica */
+.highlight-stage{position:relative;overflow:hidden;background:#0d2344}
+.highlight-carousel .main-highlight__media{height:clamp(390px,35vw,490px);min-height:0}
+.highlight-carousel .main-highlight__media::after{background:linear-gradient(0deg,rgba(5,14,31,.94) 0%,rgba(5,14,31,.68) 30%,rgba(5,14,31,.12) 75%)}
+.highlight-carousel .main-highlight__overlay{padding:28px 48px 65px}
+.highlight-carousel .highlight-photo{object-fit:cover}
+.highlight-carousel .has-poster .highlight-photo{filter:brightness(.7)}
+.highlight-carousel .main-highlight__media .highlight-poster{position:absolute;inset:22px auto auto 50%;transform:translateX(-50%);width:auto;height:47%;max-width:70%;object-fit:contain;z-index:1;box-shadow:0 3px 20px #0005}
+.highlight-carousel .main-highlight__overlay h1,.highlight-carousel .main-highlight__overlay h2{font-size:clamp(24px,2.7vw,37px);line-height:1.12}
+.highlight-carousel .highlight-controls{position:absolute;inset:0;z-index:4;display:block;pointer-events:none;padding:0}
+.highlight-carousel .highlight-controls button{pointer-events:auto;color:#fff;background:#09172ebd;border:1px solid #ffffff50;display:grid;place-items:center;padding:0;cursor:pointer}
+.highlight-carousel .highlight-controls button:hover{background:#15366f}
+.highlight-carousel .highlight-arrow{position:absolute;top:46%;transform:translateY(-50%);width:39px;height:46px;border-radius:5px}
+.highlight-carousel .highlight-arrow svg{width:24px;height:24px}
+.highlight-carousel [data-prev]{left:8px}
+.highlight-carousel [data-next]{right:8px}
+.highlight-bottom{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:16px}
+.highlight-carousel .highlight-dots{display:flex;align-items:center;gap:3px}
+.highlight-carousel .highlight-dots button{min-width:28px;min-height:30px;border:0;background:transparent;border-radius:4px}
+.highlight-carousel .highlight-dots button::before{content:"";width:8px;height:8px;border-radius:10px;background:#ffffff85;transition:width .2s}
+.highlight-carousel .highlight-dots button[aria-current=true]::before{width:20px;background:#fff}
+.highlight-carousel .highlight-pause{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;font-size:14px}
+.highlight-carousel .highlight-controls button:focus-visible{outline:2px solid #f0d35e;outline-offset:2px}
+.highlight-slide.is-active .highlight-photo{animation:highlight-appear .4s ease-out}
+@keyframes highlight-appear{from{opacity:.6}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.highlight-slide.is-active .highlight-photo{animation:none}.highlight-carousel .highlight-dots button::before{transition:none}}
+@media(max-width:680px){.highlight-carousel .main-highlight__media{height:390px}.highlight-carousel .main-highlight__overlay{padding:18px 18px 61px}.highlight-carousel .main-highlight__overlay h1,.highlight-carousel .main-highlight__overlay h2{font-size:clamp(20px,5.5vw,28px)}.highlight-carousel .main-highlight__overlay p{font-size:13px}.highlight-carousel .highlight-arrow{top:35%;width:32px;height:40px}.highlight-carousel .main-highlight__media .highlight-poster{height:42%;inset:13px auto auto 50%}}
+.technical-section{padding-top:12px;padding-bottom:36px}
+.technical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.technical-grid article{display:flex;align-items:flex-start;gap:16px;padding:22px;border:1px solid #d7e0ed;border-top:3px solid #15366f;background:#f6f8fb}
+.technical-symbol{display:grid;place-items:center;background:#15366f;color:#fff;width:48px;height:48px;flex:none;font-weight:800;font-size:22px}
+.technical-grid h3{font:700 19px/1.3 system-ui,sans-serif;color:#15366f;margin-bottom:6px}
+.technical-grid p{font-size:14px;line-height:1.5;color:#394756}
+.technical-section>a{color:#15366f;font-weight:700;font-size:14px}
+@media(max-width:680px){.technical-grid{grid-template-columns:1fr}.technical-grid article{padding:16px}}

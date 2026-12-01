@@ -98,35 +98,49 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 900) fecharMenu();
 }, { passive: true });
 
+/* Carrossel: rotação independente da posição do mouse. */
 const carousel = document.querySelector('.highlight-carousel');
 if (carousel) {
- const slides = [...carousel.querySelectorAll('.highlight-slide')];
- const dots = [...carousel.querySelectorAll('[data-slide]')];
- const pause = carousel.querySelector('[data-pause]');
- const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
- let current = 0, timer, paused = motion.matches, hovered = false, focused = false;
- function show(n) {
-   current = (n + slides.length) % slides.length;
-   slides.forEach((s,i) => s.hidden = i !== current);
-   dots.forEach((d,i) => d.setAttribute('aria-current', String(i === current)));
- }
- function schedule() {
-   clearInterval(timer);
-   pause.textContent = paused ? 'Reproduzir' : 'Pausar';
-   if (!paused && !hovered && !focused && !document.hidden) timer = setInterval(() => show(current+1), 8500);
- }
- function manual(n) { show(n); schedule(); }
- carousel.querySelector('.highlight-controls').hidden = false;
- carousel.querySelector('[data-prev]').addEventListener('click', () => manual(current-1));
- carousel.querySelector('[data-next]').addEventListener('click', () => manual(current+1));
- dots.forEach((d,i) => d.addEventListener('click', () => manual(i)));
- pause.addEventListener('click', () => { paused = !paused; schedule(); });
- carousel.addEventListener('mouseenter', () => { hovered=true; schedule(); });
- carousel.addEventListener('mouseleave', () => { hovered=false; schedule(); });
- carousel.addEventListener('focusin', () => { focused=true; schedule(); });
- carousel.addEventListener('focusout', e => { if (!carousel.contains(e.relatedTarget)) { focused=false; schedule(); } });
- carousel.addEventListener('keydown', e => { if(e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); manual(current + (e.key === 'ArrowRight' ? 1 : -1)); if(e.target.matches('[data-slide]')) dots[current].focus(); } });
- motion.addEventListener('change', e => { paused=e.matches; schedule(); });
- document.addEventListener('visibilitychange', schedule);
- show(0); schedule();
+  const slides = [...carousel.querySelectorAll('.highlight-slide')];
+  const dots = [...carousel.querySelectorAll('[data-slide]')];
+  const pause = carousel.querySelector('[data-pause]');
+  const credit = carousel.querySelector('.media-credit');
+  let current = 0, timer = null, paused = false;
+  function show(n) {
+    const previous = slides[current];
+    current = (n + slides.length) % slides.length;
+    if (previous !== slides[current] && previous.contains(document.activeElement)) {
+      dots[current].focus({preventScroll:true});
+    }
+    slides.forEach((slide,i) => {
+      slide.hidden = i !== current;
+      slide.classList.toggle('is-active', i === current);
+    });
+    dots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === current)));
+    credit.textContent = slides[current].querySelector('.slide-credit').textContent;
+  }
+  function schedule() {
+    window.clearInterval(timer);
+    timer = null;
+    pause.setAttribute('aria-label', paused ? 'Reproduzir carrossel' : 'Pausar carrossel');
+    pause.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+    if (!paused && !document.hidden) timer = window.setInterval(() => show(current+1), 5000);
+  }
+  function manual(n) { show(n); schedule(); }
+  carousel.querySelector('.highlight-controls').hidden = false;
+  carousel.querySelector('[data-prev]').addEventListener('click', () => manual(current-1));
+  carousel.querySelector('[data-next]').addEventListener('click', () => manual(current+1));
+  dots.forEach((dot,i) => dot.addEventListener('click', () => manual(i)));
+  pause.addEventListener('click', () => { paused = !paused; schedule(); });
+  carousel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); manual(current + (e.key === 'ArrowRight' ? 1 : -1));
+      if (e.target.matches('[data-slide]')) dots[current].focus();
+    }
+  });
+  let touchStart = null;
+  carousel.addEventListener('touchstart', e => {touchStart = e.touches[0].clientX;}, {passive:true});
+  carousel.addEventListener('touchend', e => {if(touchStart === null) return; const dx=e.changedTouches[0].clientX-touchStart; if(Math.abs(dx)>60) manual(current+(dx<0?1:-1));touchStart=null;}, {passive:true});
+  document.addEventListener('visibilitychange', schedule);
+  show(0); schedule();
 }
