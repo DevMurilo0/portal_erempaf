@@ -97,3 +97,36 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('resize', () => {
   if (window.innerWidth > 900) fecharMenu();
 }, { passive: true });
+
+const carousel = document.querySelector('.highlight-carousel');
+if (carousel) {
+ const slides = [...carousel.querySelectorAll('.highlight-slide')];
+ const dots = [...carousel.querySelectorAll('[data-slide]')];
+ const pause = carousel.querySelector('[data-pause]');
+ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+ let current = 0, timer, paused = motion.matches, hovered = false, focused = false;
+ function show(n) {
+   current = (n + slides.length) % slides.length;
+   slides.forEach((s,i) => s.hidden = i !== current);
+   dots.forEach((d,i) => d.setAttribute('aria-current', String(i === current)));
+ }
+ function schedule() {
+   clearInterval(timer);
+   pause.textContent = paused ? 'Reproduzir' : 'Pausar';
+   if (!paused && !hovered && !focused && !document.hidden) timer = setInterval(() => show(current+1), 8500);
+ }
+ function manual(n) { show(n); schedule(); }
+ carousel.querySelector('.highlight-controls').hidden = false;
+ carousel.querySelector('[data-prev]').addEventListener('click', () => manual(current-1));
+ carousel.querySelector('[data-next]').addEventListener('click', () => manual(current+1));
+ dots.forEach((d,i) => d.addEventListener('click', () => manual(i)));
+ pause.addEventListener('click', () => { paused = !paused; schedule(); });
+ carousel.addEventListener('mouseenter', () => { hovered=true; schedule(); });
+ carousel.addEventListener('mouseleave', () => { hovered=false; schedule(); });
+ carousel.addEventListener('focusin', () => { focused=true; schedule(); });
+ carousel.addEventListener('focusout', e => { if (!carousel.contains(e.relatedTarget)) { focused=false; schedule(); } });
+ carousel.addEventListener('keydown', e => { if(e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); manual(current + (e.key === 'ArrowRight' ? 1 : -1)); if(e.target.matches('[data-slide]')) dots[current].focus(); } });
+ motion.addEventListener('change', e => { paused=e.matches; schedule(); });
+ document.addEventListener('visibilitychange', schedule);
+ show(0); schedule();
+}

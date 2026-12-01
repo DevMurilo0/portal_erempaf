@@ -1,6 +1,6 @@
-# Portal EREMPAF
+# Portal ETE Professor Antônio Farias
 
-Portal institucional e escolar da **EREM Professor Antônio Farias (EREMPAF)**, em Gravatá — PE.
+Portal institucional e escolar da **Escola Técnica Estadual Professor Antônio Farias (antiga EREMPAF)**, em Gravatá — PE.
 
 O projeto reúne a apresentação institucional da escola e um portal por turma para apoiar a rotina dos estudantes com calendário, avisos, links importantes, anotações, matérias, fotos, notificações e histórico de alterações.
 
@@ -50,7 +50,7 @@ O frontend não recebe credenciais administrativas do Firebase. Operações sens
 
 ### Página institucional
 
-A Home apresenta a EREMPAF e concentra acessos para:
+A Home apresenta a ETE Professor Antônio Farias e concentra acessos para:
 
 - Portal das turmas
 - Cardápio

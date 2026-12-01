@@ -1,6 +1,6 @@
 /* ──────────────────────────────────────────────
    firebase-messaging-sw.js
-   Service Worker de notificações push — EREMPAF
+   Service Worker de notificações push — ETE Professor Antônio Farias
 
    Esse arquivo PRECISA ficar na raiz do site
    (mesmo nível do index.html principal), senão o
@@ -31,7 +31,7 @@ const messaging = firebase.messaging();
 // Dispara quando a notificação chega com o site FECHADO ou em segundo plano
 messaging.onBackgroundMessage((payload) => {
     const dados = payload.data || {};
-    const titulo = dados.title || "EREMPAF";
+    const titulo = dados.title || "ETE Professor Antônio Farias";
     const opcoes = {
         body: dados.body || "",
         icon: dados.icon || "/logo.png",
