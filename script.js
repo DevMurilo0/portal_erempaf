@@ -107,26 +107,26 @@ if (carousel) {
   const credit = carousel.querySelector('.media-credit');
   let current = 0, timer = null, paused = false;
   let transition = null;
+  let pending = null;
   let initialized = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Load the small set of hero photos ahead of time to avoid flashes on slide changes.
   slides.forEach(slide => slide.querySelectorAll('img').forEach(img => {
     img.loading = 'eager';
   }));
 
-  function show(n) {
-    const next = (n + slides.length) % slides.length;
+  function show(n, direction = n < current ? -1 : 1) {
+    const next = ((n % slides.length) + slides.length) % slides.length;
+    // Finish the current movement before processing another navigation request.
+    if (transition) {
+      pending = { next, direction };
+      return;
+    }
     const previous = slides[current];
     const incoming = slides[next];
     const shouldAnimate = initialized && next !== current &&
       !reducedMotion.matches && typeof incoming.animate === 'function';
 
-    if (transition) {
-      transition.onfinish = null;
-      transition.cancel();
-      transition = null;
-    }
     if (previous !== incoming && previous.contains(document.activeElement)) {
       dots[next].focus({preventScroll:true});
     }
@@ -143,18 +143,30 @@ if (carousel) {
     dots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === current)));
     credit.textContent = incoming.querySelector('.slide-credit').textContent;
 
-    // Keep the old photo behind the new one until the entire slide fades in.
+    // The two full slides move together, edge to edge, without a fade.
     if (shouldAnimate) {
-      const animation = incoming.animate(
-        [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 720, easing: 'cubic-bezier(.4, 0, .2, 1)' }
+      const options = { duration: 720, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' };
+      const outgoingMotion = previous.animate(
+        [{ transform: 'translateX(0%)' }, { transform: 'translateX(' + (-direction * 100) + '%)' }],
+        options
       );
-      transition = animation;
-      animation.onfinish = () => {
-        if (transition !== animation) return;
+      const incomingMotion = incoming.animate(
+        [{ transform: 'translateX(' + (direction * 100) + '%)' }, { transform: 'translateX(0%)' }],
+        options
+      );
+      transition = incomingMotion;
+      incomingMotion.onfinish = () => {
+        if (transition !== incomingMotion) return;
         previous.hidden = true;
         previous.classList.remove('is-outgoing');
+        outgoingMotion.cancel();
+        incomingMotion.cancel();
         transition = null;
+        if (pending) {
+          const request = pending;
+          pending = null;
+          show(request.next, request.direction);
+        }
       };
     }
     initialized = true;
