@@ -1371,37 +1371,113 @@ const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebar-overlay");
 
-menuBtn?.addEventListener("click", () => {
-  const open = sidebar.classList.toggle("open");
-  sidebarOverlay?.classList.toggle("show", open);
-  menuBtn.setAttribute("aria-expanded", String(open));
-  sidebarOverlay?.setAttribute("aria-hidden", String(!open));
-});
-
-sidebarOverlay?.addEventListener("click", () => {
-  sidebar.classList.remove("open");
-  sidebarOverlay.classList.remove("show");
-  menuBtn?.setAttribute("aria-expanded", "false");
-  sidebarOverlay.setAttribute("aria-hidden", "true");
-});
-document.querySelectorAll(".sidebar a").forEach(a =>
-  a.addEventListener("click", () => {
-    sidebar.classList.remove("open");
-    sidebarOverlay?.classList.remove("show");
-    menuBtn?.setAttribute("aria-expanded", "false");
-    sidebarOverlay?.setAttribute("aria-hidden", "true");
-  })
-);
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && sidebar?.classList.contains("open")) {
-    sidebar.classList.remove("open");
-    sidebarOverlay?.classList.remove("show");
-    menuBtn?.setAttribute("aria-expanded", "false");
-    sidebarOverlay?.setAttribute("aria-hidden", "true");
-    menuBtn?.focus();
+if (menuBtn && sidebar && sidebarOverlay) {
+  const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+  const icons = {
+    home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/>',
+    food: '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 6-5 11h5m0-11v18"/>',
+    grades: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+    book: '<path d="M12 7c-3-3-7-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2zm0 0v14"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    arrow: '<path d="m9 18 6-6-6-6"/>',
+    external: '<path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>'
+  };
+  const existing = [...sidebar.querySelectorAll('a')];
+  const navGroups = [
+    { label:'Portal', links:[
+      {href:'/', label:'Início', desc:'Página da escola', icon:'home'},
+      {href:location.pathname, label:'Calendário', desc:document.getElementById('titulo-turma')?.textContent.trim() || 'Turma atual', icon:'calendar', current:true},
+      {href:'/#portal', label:'Trocar de turma', desc:'Selecionar outra sala', icon:'users'}
+    ]},
+    { label:'Vida escolar', links:[
+      {href:'/cardapio/index.html', label:'Cardápio', desc:'Refeições da semana', icon:'food'},
+      {href:'https://www.siepe.educacao.pe.gov.br/', label:'Notas (SIEPE)', desc:'Sistema de ensino', icon:'grades', external:true},
+      {href:'https://enemplanner.vercel.app/', label:'ENEM', desc:'Planejamento de estudos', icon:'book', external:true}
+    ]},
+    { label:'Institucional', links:[
+      {href:'/sobre/sobre.html', label:'Sobre o portal', desc:'Conheça o projeto', icon:'info'},
+      {href:'/contato/contato.html', label:'Contato', desc:'Canais de atendimento', icon:'mail'}
+    ]}
+  ];
+  // Preserve any turma-specific navigation links not already represented above.
+  const known = new Set(navGroups.flatMap(g => g.links.map(l => new URL(l.href,location.href).href)));
+  known.add(new URL('/index.html',location.href).href);
+  for (const link of existing) {
+    if (!known.has(link.href)) {
+      navGroups[1].links.push({href:link.getAttribute('href'),label:link.textContent.trim(),desc:'Acesso da turma',icon:'arrow',external:link.target === '_blank'});
+      known.add(link.href);
+    }
   }
-});
+  const brand = sidebar.querySelector('.turma-sidebar-brand');
+  const head = document.createElement('div');
+  head.className = 'turma-menu-head';
+  head.innerHTML = '<button type="button" class="turma-menu-close" aria-label="Fechar menu">'+icon(icons.close)+'</button>';
+  if(brand) head.prepend(brand);
+  const nav = document.createElement('div');
+  nav.className = 'turma-menu-nav';
+  let order = 0;
+  navGroups.forEach(group => {
+    const section = document.createElement('div');
+    section.className = 'turma-menu-group';
+    const heading = document.createElement('p');
+    heading.className = 'sidebar-label'; heading.textContent = group.label;
+    section.append(heading);
+    group.links.forEach(item => {
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.className = 'turma-menu-link';
+      link.style.setProperty('--menu-order', String(order++));
+      if (item.external) {link.target='_blank';link.rel='noopener noreferrer';}
+      if(item.current) link.setAttribute('aria-current','page');
+      const symbol = document.createElement('span');symbol.className='turma-menu-icon';symbol.innerHTML=icon(icons[item.icon]);
+      const copy = document.createElement('span');copy.className='turma-menu-copy';
+      const title=document.createElement('strong');title.textContent=item.label;
+      const desc=document.createElement('small');desc.textContent=item.desc;
+      copy.append(title,desc);
+      const arrow=document.createElement('span');arrow.className='turma-menu-arrow';arrow.innerHTML=icon(item.external?icons.external:icons.arrow);
+      link.append(symbol,copy,arrow);section.append(link);
+    });
+    nav.append(section);
+  });
+  const foot=document.createElement('div');foot.className='turma-menu-foot';
+  foot.textContent='ETE Professor Antônio Farias · Portal do estudante';
+  sidebar.replaceChildren(head,nav,foot);
+  menuBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
+  sidebar.setAttribute('aria-hidden','true'); sidebar.inert=true;
+  sidebarOverlay.setAttribute('aria-hidden','true');
+  const closeBtn=sidebar.querySelector('.turma-menu-close');
+  let previouslyFocused = null;
+  function setMenu(open, restoreFocus=true) {
+    if (open) previouslyFocused=document.activeElement;
+    sidebar.classList.toggle('open',open);
+    sidebarOverlay.classList.toggle('show',open);
+    document.body.classList.toggle('turma-menu-open',open);
+    sidebar.inert=!open;
+    sidebar.setAttribute('aria-hidden',String(!open));
+    menuBtn.setAttribute('aria-expanded',String(open));
+    menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+    if(open) closeBtn.focus({preventScroll:true});
+    else if(restoreFocus) (previouslyFocused instanceof HTMLElement?previouslyFocused:menuBtn).focus({preventScroll:true});
+  }
+  menuBtn.addEventListener('click',()=>setMenu(!sidebar.classList.contains('open')));
+  closeBtn.addEventListener('click',()=>setMenu(false));
+  sidebarOverlay.addEventListener('click',()=>setMenu(false));
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false,false);});
+  document.addEventListener('keydown',event=>{
+    if(!sidebar.classList.contains('open'))return;
+    if(event.key==='Escape'){event.preventDefault();setMenu(false);}
+    if(event.key==='Tab'){
+      const items=[...sidebar.querySelectorAll('button,a[href]')];
+      const first=items[0],last=items[items.length-1];
+      if(event.shiftKey&&(document.activeElement===first||!sidebar.contains(document.activeElement))){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&(document.activeElement===last||!sidebar.contains(document.activeElement))){event.preventDefault();first.focus();}
+    }
+  });
+}
 
 /* ──────────────────────────────────────────────
    TOAST
