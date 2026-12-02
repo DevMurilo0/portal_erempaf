@@ -106,18 +106,58 @@ if (carousel) {
   const pause = carousel.querySelector('[data-pause]');
   const credit = carousel.querySelector('.media-credit');
   let current = 0, timer = null, paused = false;
+  let transition = null;
+  let initialized = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Load the small set of hero photos ahead of time to avoid flashes on slide changes.
+  slides.forEach(slide => slide.querySelectorAll('img').forEach(img => {
+    img.loading = 'eager';
+  }));
+
   function show(n) {
+    const next = (n + slides.length) % slides.length;
     const previous = slides[current];
-    current = (n + slides.length) % slides.length;
-    if (previous !== slides[current] && previous.contains(document.activeElement)) {
-      dots[current].focus({preventScroll:true});
+    const incoming = slides[next];
+    const shouldAnimate = initialized && next !== current &&
+      !reducedMotion.matches && typeof incoming.animate === 'function';
+
+    if (transition) {
+      transition.onfinish = null;
+      transition.cancel();
+      transition = null;
     }
-    slides.forEach((slide,i) => {
-      slide.hidden = i !== current;
-      slide.classList.toggle('is-active', i === current);
+    if (previous !== incoming && previous.contains(document.activeElement)) {
+      dots[next].focus({preventScroll:true});
+    }
+    current = next;
+    slides.forEach(slide => {
+      const active = slide === incoming;
+      const outgoing = shouldAnimate && slide === previous;
+      slide.hidden = !active && !outgoing;
+      slide.classList.toggle('is-active', active);
+      slide.classList.toggle('is-outgoing', outgoing);
+      slide.inert = !active;
+      slide.setAttribute('aria-hidden', String(!active));
     });
     dots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === current)));
-    credit.textContent = slides[current].querySelector('.slide-credit').textContent;
+    credit.textContent = incoming.querySelector('.slide-credit').textContent;
+
+    // Keep the old photo behind the new one until the entire slide fades in.
+    if (shouldAnimate) {
+      const animation = incoming.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 720, easing: 'cubic-bezier(.4, 0, .2, 1)' }
+      );
+      transition = animation;
+      animation.onfinish = () => {
+        if (transition !== animation) return;
+        previous.hidden = true;
+        previous.classList.remove('is-outgoing');
+        transition = null;
+      };
+    }
+    initialized = true;
   }
   function schedule() {
     window.clearInterval(timer);

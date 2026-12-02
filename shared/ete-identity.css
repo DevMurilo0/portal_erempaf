@@ -100,3 +100,11 @@
 .technical-grid p{font-size:14px;line-height:1.5;color:#394756}
 .technical-section>a{color:#15366f;font-weight:700;font-size:14px}
 @media(max-width:680px){.technical-grid{grid-template-columns:1fr}.technical-grid article{padding:16px}}
+
+/* Hero: crossfade real entre os slides, sem saltos de altura. */
+.highlight-carousel .highlight-stage {display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;}
+.highlight-carousel .highlight-slide {grid-area:1/1;min-width:0;position:relative;z-index:0;}
+.highlight-carousel .highlight-slide.is-active {z-index:2;}
+.highlight-carousel .highlight-slide.is-outgoing {z-index:1;pointer-events:none;}
+.highlight-carousel .highlight-slide.is-active .highlight-photo {animation:none;}
+.highlight-carousel .highlight-controls {z-index:4;}
