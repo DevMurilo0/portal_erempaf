@@ -607,6 +607,21 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 /* ──────────────────────────────────────────────
    RENDERIZAR CALENDÁRIO
 ────────────────────────────────────────────── */
+// Build concise, escaped previews from the same records used by the day details.
+function montarPreviaDia(nota, materias, fotos) {
+  const entradas = [];
+  const texto = valor => typeof valor === 'string' ? valor.trim() : '';
+  if (texto(nota)) entradas.push({ tipo: 'nota', titulo: '', texto: texto(nota) });
+  for (const [materia, descricao] of Object.entries(materias || {})) {
+    entradas.push({ tipo: 'materia', titulo: materia, texto: texto(descricao) });
+  }
+  if (Array.isArray(fotos) && fotos.length) {
+    const descricao = fotos.map(normalizedPhoto).find(foto => texto(foto.desc))?.desc || '';
+    entradas.push({ tipo: 'foto', titulo: fotos.length === 1 ? '1 foto' : fotos.length + ' fotos', texto: texto(descricao) });
+  }
+  return entradas;
+}
+
 function renderizarCalendario() {
   diasContainer.innerHTML = "";
 
@@ -649,29 +664,26 @@ function renderizarCalendario() {
         div.classList.add("hoje");
       }
 
-      const materiasNoDia = Object.keys(estadoMaterias[dataISO] || {});
-      if (estadoDetalhes[dataISO] || materiasNoDia.length > 0) {
-        div.classList.add("tem-conteudo");
-      }
-
-      const chipsHTML = materiasNoDia.map(m =>
-        `<span class="chip-materia">${escapeHtml(m)}</span>`
-      ).join("");
-
-      const notaTexto = (estadoDetalhes[dataISO] || "").trim();
-      const notaHTML = notaTexto
-        ? `<div class="dia-nota-preview">${escapeHtml(notaTexto)}</div>`
-        : "";
-
+      const entradas = montarPreviaDia(estadoDetalhes[dataISO], estadoMaterias[dataISO], estadoFotos[dataISO]);
+      if (entradas.length) div.classList.add("tem-conteudo");
+      const limite = 2;
+      const resumoHTML = entradas.length ? '<div class="dia-previas">' +
+        entradas.slice(0, limite).map(entrada =>
+          '<div class="dia-previa dia-previa--' + entrada.tipo + '">' +
+          (entrada.titulo ? '<strong>' + escapeHtml(entrada.titulo) + '</strong>' : '') +
+          (entrada.texto ? '<span class="dia-previa-texto">' + escapeHtml(entrada.texto) + '</span>' : '') +
+          '</div>'
+        ).join('') +
+        (entradas.length > limite ? '<span class="dia-previa-mais">+' + (entradas.length - limite) + ' mais</span>' : '') +
+        '</div>' : '';
       div.innerHTML = `
         <div class="topo-dia">
           <span class="numero">${dia}</span><span class="dia-semana-mobile">${data.toLocaleDateString("pt-BR", {weekday:"long"})}</span>
-          <span class="dia-dot" title="Este dia tem anotação ou matéria marcada"></span>
+          <span class="dia-dot" title="Este dia tem atividades ou registros"></span>
           <span class="hoje-badge">hoje</span>
           <button class="btn-detalhes" data-dia="${dataISO}" aria-label="Ver detalhes de ${dia} de ${mesAnoSpan.textContent}" title="Ver detalhes do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
-        <div class="dia-chips">${chipsHTML}</div>
-        ${notaHTML}
+        ${resumoHTML}
         <textarea data-dia="${dataISO}" disabled placeholder="" style="display:none"></textarea>
       `;
 
@@ -848,8 +860,10 @@ document.getElementById("btn-painel-salvar")?.addEventListener("click", async ()
 });
 
 function fecharPainel() {
+  const estavaAberto = !painelDetalhes.classList.contains("hidden");
   painelDetalhes.classList.add("hidden");
   diaDetalheAtual = null;
+  if (estavaAberto && modoEdicao) renderizarCalendario();
 }
 
 /* ──────────────────────────────────────────────
