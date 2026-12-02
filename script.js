@@ -10,7 +10,6 @@ const turmaSelect = document.getElementById('turma');
 const btnAcessar = document.getElementById('btn-acessar');
 const avisoErro = document.getElementById('aviso-erro');
 const accessForm = document.getElementById('portal-access-form');
-const selectionHint = document.getElementById('portal-selection-hint');
 
 function atualizarTurmas() {
   const serie = serieSelect?.value || '';
@@ -20,7 +19,6 @@ function atualizarTurmas() {
   const available = turmasPorSerie[serie] || [];
   turmaSelect.disabled = !available.length;
   turmaSelect.innerHTML = '<option value="">' + (available.length ? 'Selecione a turma' : 'Selecione a série primeiro') + '</option>';
-  if (selectionHint) selectionHint.textContent = available.length ? 'Escolha a sua sala para continuar.' : 'As turmas aparecem após escolher a série.';
   if (avisoErro) avisoErro.textContent = '';
   serieSelect?.removeAttribute('aria-invalid');
   turmaSelect.removeAttribute('aria-invalid');
@@ -78,7 +76,6 @@ if (accessForm) {
 turmaSelect?.addEventListener('change', () => {
   turmaSelect.removeAttribute('aria-invalid');
   if (avisoErro) avisoErro.textContent = '';
-  if (selectionHint) selectionHint.textContent = turmaSelect.value ? 'Turma selecionada. Tudo pronto para acessar.' : 'Escolha a sua sala para continuar.';
 });
 atualizarTurmas();
 window.addEventListener('pageshow', () => {
