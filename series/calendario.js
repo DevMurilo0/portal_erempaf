@@ -397,8 +397,7 @@ observeSession(({user, claims}) => {
   window.usuarioLogado = user;
   claimsAtuais = claims;
 
-  // Uma sessão Firebase é global para o domínio, mas cada página de turma só aceita
-  // a conta daquela própria turma (ou uma claim administrativa explícita).
+  // A sessão é isolada por turma, mas o acesso continua sujeito à conta/claim autorizada.
   const permitido = canEdit(SALA_ID, claims, user);
   if (changed || !permitido) { modoEdicao = false; senhaEdicaoTurma = ''; }
   atualizarModoEdicao();
@@ -414,7 +413,10 @@ observeSession(({user, claims}) => {
     return;
   }
 
-  // Não deixa conteúdo de outra turma visível quando a conta atual não pertence à sala.
+  // Invalida leituras pendentes e remove qualquer dado quando a autorização deixa de existir.
+  ++loadSequence;
+  loaded = null;
+  fecharPainel();
   estadoMaterias = {};
   estadoDetalhes = {};
   estadoFotos = {};
@@ -440,10 +442,10 @@ btnLoginForm.addEventListener("click", async () => {
   btnLoginForm.disabled = true;
   try {
     await login(email, senha);
-    fecharModalLogin();
+    // Somente observeSession fecha o modal, após confirmar a autorização da conta.
     mostrarToast('Login realizado com sucesso.', 'success');
-  } catch {
-    erroLogin.textContent = "Email ou senha incorretos.";
+  } catch (error) {
+    erroLogin.textContent = error.code === 'portal/turma-incorreta' ? 'Esta conta não pertence a esta turma.' : 'Email ou senha incorretos.';
   } finally { btnLoginForm.disabled = false; }
 });
 
@@ -1320,13 +1322,14 @@ async function salvarCalendario() {
 }
 
 async function carregarCalendario() {
+  if (!auth.currentUser || !canEdit(SALA_ID, claimsAtuais, auth.currentUser)) return;
   const sequence = ++loadSequence;
   const month = mesAnoKey();
   loaded = null;
   btnEditar.disabled = true;
   try {
     const snap = await getDocFromServer(doc(db, 'salas', SALA_ID, 'calendario', month));
-    if (sequence !== loadSequence || month !== mesAnoKey() || !auth.currentUser) return;
+    if (sequence !== loadSequence || month !== mesAnoKey() || !auth.currentUser || !canEdit(SALA_ID, claimsAtuais, auth.currentUser)) return;
     const data = snap.exists() ? snap.data() : {};
     loaded = { month, data };
     campoAvisos.value = data.avisos || '';

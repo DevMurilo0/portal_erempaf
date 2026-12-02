@@ -90,7 +90,7 @@ O arquivo atualmente mantém as rotas das turmas A–F conforme a estrutura hist
 
 Existem duas etapas separadas:
 
-1. **Login da turma** com Firebase Authentication.
+1. **Login da turma** com Firebase Authentication. Cada rota usa uma instância Firebase nomeada pela turma, com persistência local independente. Entrar em outra turma não substitui a sessão anterior. O login existente da versão antiga é reaproveitado apenas quando o e-mail pertence à turma acessada. A senha de edição continua separada e mantida apenas em memória.
 2. **Senha de edição da sala** antes de liberar alterações.
 
 A senha de edição não deve ser colocada em HTML, JavaScript público ou documentação pública.

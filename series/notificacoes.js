@@ -1,4 +1,4 @@
-import { auth, emulators, requireEditor, observeSession } from '../shared/firebase.js';
+import { auth, emulators, requireEditor, observeSession, canEdit } from '../shared/firebase.js';
 
 /* ──────────────────────────────────────────────
    notificacoes.js
@@ -252,8 +252,8 @@ export function initNotificacoes(turma) {
     acoes.prepend(btn);
 
     if (unsubscribeSession) unsubscribeSession();
-    unsubscribeSession = observeSession(({ user }) => {
-        if (user) void sincronizarInscricaoExistente(btn);
+    unsubscribeSession = observeSession(({ user, claims }) => {
+        if (user && canEdit(SALA_ID, claims, user)) void sincronizarInscricaoExistente(btn);
     });
 }
 
