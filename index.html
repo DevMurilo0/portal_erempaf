@@ -268,36 +268,51 @@
     </section>
 <section class="shell technical-section" id="cursos" aria-labelledby="technical-title"><div class="section-heading"><h2 id="technical-title">Cursos técnicos</h2><span>Formação profissional a partir de 2027</span></div><div class="technical-grid"><article><span class="technical-symbol" aria-hidden="true">&lt;/&gt;</span><div><h3>Desenvolvimento de Sistemas</h3><p>Programação, bancos de dados e desenvolvimento de aplicações e sistemas.</p></div></article><article><span class="technical-symbol" aria-hidden="true">⚡</span><div><h3>Eletrotécnica</h3><p>Instalações elétricas, circuitos, equipamentos e manutenção de sistemas elétricos.</p></div></article></div><a href="https://portal.educacao.pe.gov.br/pernambuco-amplia-rede-de-escolas-tecnicas-estaduais-com-15-novas-unidades-a-partir-de-2027/" target="_blank" rel="noopener">Saiba mais sobre a expansão da rede técnica →</a></section>
 <section class="portal-section" id="portal" aria-labelledby="portal-title">
-  <div class="shell portal-section__inner">
-    <div class="portal-intro">
-      <span class="section-kicker">Portal do estudante</span>
-      <h2 id="portal-title">Acesse sua turma</h2>
-      <p>Consulte o calendário, os avisos, as atividades e as anotações da sua sala.</p>
-    </div>
-    <form class="portal-form-panel" id="portal-access-form" novalidate aria-label="Seleção da turma">
-      <div class="portal-form-fields">
-        <div class="field">
-          <label for="serie">Série</label>
-          <select id="serie" aria-describedby="aviso-erro" required>
-            <option value="">Selecione a série</option>
-            <option value="1ano">1º Ano</option>
-            <option value="2ano">2º Ano</option>
-            <option value="3ano">3º Ano</option>
-          </select>
+      <div class="shell portal-section__inner">
+        <div class="portal-intro">
+          <span class="section-kicker">PORTAL DO ESTUDANTE</span>
+          <h2 id="portal-title">Acesse sua turma</h2>
+          <p>
+            Entre no calendário da sua turma para acompanhar avisos, matérias,
+            anotações, fotos e informações da rotina escolar.
+          </p>
+
+          <ul class="portal-resources" aria-label="Recursos da turma">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M8 3v4m8-4v4M3 10h18M8 15h2m4 0h2"/></svg><span>Calendário da turma</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Avisos e atividades</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18m4-13h5m-5 4h5"/></svg><span>Matérias e anotações</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 5"/></svg><span>Fotos e notificações</span></li>
+          </ul>
         </div>
-        <div class="field">
-          <label for="turma">Turma</label>
-          <select id="turma" aria-describedby="aviso-erro" required disabled>
-            <option value="">Selecione a série primeiro</option>
-          </select>
+
+        <div class="portal-form-panel">
+          <div class="form-title">
+            <strong>Portal das turmas</strong>
+            <span>Selecione a série e a turma</span>
+          </div>
+
+          <div class="field">
+            <label for="serie">Série</label>
+            <select id="serie" aria-describedby="aviso-erro">
+              <option value="">Selecione a série</option>
+              <option value="1ano">1º Ano</option>
+              <option value="2ano">2º Ano</option>
+              <option value="3ano">3º Ano</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="turma">Turma</label>
+            <select id="turma" aria-describedby="aviso-erro">
+              <option value="">Selecione a turma</option>
+            </select>
+          </div>
+
+          <button id="btn-acessar" class="portal-button" type="button">Acessar minha turma</button>
+          <p id="aviso-erro" class="form-error" role="alert" aria-live="polite"></p>
         </div>
-        <button id="btn-acessar" class="portal-button" type="submit"><span>Acessar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
       </div>
-      <p id="aviso-erro" class="form-error" role="alert" aria-live="polite"></p>
-      <p class="portal-form-note">No primeiro acesso, entre com o e-mail e a senha da turma.</p>
-    </form>
-  </div>
-</section>
+    </section>
 
     <section class="about-strip">
       <div class="shell about-strip__inner">

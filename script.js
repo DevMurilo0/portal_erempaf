@@ -9,20 +9,15 @@ const serieSelect = document.getElementById('serie');
 const turmaSelect = document.getElementById('turma');
 const btnAcessar = document.getElementById('btn-acessar');
 const avisoErro = document.getElementById('aviso-erro');
-const accessForm = document.getElementById('portal-access-form');
 
 function atualizarTurmas() {
   const serie = serieSelect?.value || '';
 
   if (!turmaSelect) return;
 
-  const available = turmasPorSerie[serie] || [];
-  turmaSelect.disabled = !available.length;
-  turmaSelect.innerHTML = '<option value="">' + (available.length ? 'Selecione a turma' : 'Selecione a série primeiro') + '</option>';
-  if (avisoErro) avisoErro.textContent = '';
-  serieSelect?.removeAttribute('aria-invalid');
-  turmaSelect.removeAttribute('aria-invalid');
-  if (!available.length) return;
+  turmaSelect.innerHTML = '<option value="">Selecione a turma</option>';
+
+  if (!serie || !turmasPorSerie[serie]) return;
 
   turmasPorSerie[serie].forEach((turma) => {
     const option = document.createElement('option');
@@ -48,10 +43,7 @@ function acessar() {
   const turma = turmaSelect?.value || '';
 
   if (!serie || !turma) {
-    mostrarErro(!serie ? 'Selecione sua série para continuar.' : 'Selecione sua turma para continuar.');
-    const invalid = !serie ? serieSelect : turmaSelect;
-    invalid?.setAttribute('aria-invalid', 'true');
-    invalid?.focus();
+    mostrarErro('Selecione a série e a turma para continuar.');
     return;
   }
 
@@ -68,20 +60,10 @@ function acessar() {
 }
 
 serieSelect?.addEventListener('change', atualizarTurmas);
-if (accessForm) {
-  accessForm.addEventListener('submit', event => { event.preventDefault(); acessar(); });
-} else {
-  btnAcessar?.addEventListener('click', acessar);
-}
-turmaSelect?.addEventListener('change', () => {
-  turmaSelect.removeAttribute('aria-invalid');
-  if (avisoErro) avisoErro.textContent = '';
-});
-atualizarTurmas();
-window.addEventListener('pageshow', () => {
-  const selected = turmaSelect?.value;
-  atualizarTurmas();
-  if (selected && [...turmaSelect.options].some(o => o.value === selected)) turmaSelect.value = selected;
+btnAcessar?.addEventListener('click', acessar);
+
+turmaSelect?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') acessar();
 });
 
 /* Menu mobile — sem animações de entrada. */
