@@ -9,15 +9,22 @@ const serieSelect = document.getElementById('serie');
 const turmaSelect = document.getElementById('turma');
 const btnAcessar = document.getElementById('btn-acessar');
 const avisoErro = document.getElementById('aviso-erro');
+const accessForm = document.getElementById('portal-access-form');
+const selectionHint = document.getElementById('portal-selection-hint');
 
 function atualizarTurmas() {
   const serie = serieSelect?.value || '';
 
   if (!turmaSelect) return;
 
-  turmaSelect.innerHTML = '<option value="">Selecione a turma</option>';
-
-  if (!serie || !turmasPorSerie[serie]) return;
+  const available = turmasPorSerie[serie] || [];
+  turmaSelect.disabled = !available.length;
+  turmaSelect.innerHTML = '<option value="">' + (available.length ? 'Selecione a turma' : 'Selecione a série primeiro') + '</option>';
+  if (selectionHint) selectionHint.textContent = available.length ? 'Escolha a sua sala para continuar.' : 'As turmas aparecem após escolher a série.';
+  if (avisoErro) avisoErro.textContent = '';
+  serieSelect?.removeAttribute('aria-invalid');
+  turmaSelect.removeAttribute('aria-invalid');
+  if (!available.length) return;
 
   turmasPorSerie[serie].forEach((turma) => {
     const option = document.createElement('option');
@@ -43,7 +50,10 @@ function acessar() {
   const turma = turmaSelect?.value || '';
 
   if (!serie || !turma) {
-    mostrarErro('Selecione a série e a turma para continuar.');
+    mostrarErro(!serie ? 'Selecione sua série para continuar.' : 'Selecione sua turma para continuar.');
+    const invalid = !serie ? serieSelect : turmaSelect;
+    invalid?.setAttribute('aria-invalid', 'true');
+    invalid?.focus();
     return;
   }
 
@@ -60,10 +70,21 @@ function acessar() {
 }
 
 serieSelect?.addEventListener('change', atualizarTurmas);
-btnAcessar?.addEventListener('click', acessar);
-
-turmaSelect?.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') acessar();
+if (accessForm) {
+  accessForm.addEventListener('submit', event => { event.preventDefault(); acessar(); });
+} else {
+  btnAcessar?.addEventListener('click', acessar);
+}
+turmaSelect?.addEventListener('change', () => {
+  turmaSelect.removeAttribute('aria-invalid');
+  if (avisoErro) avisoErro.textContent = '';
+  if (selectionHint) selectionHint.textContent = turmaSelect.value ? 'Turma selecionada. Tudo pronto para acessar.' : 'Escolha a sua sala para continuar.';
+});
+atualizarTurmas();
+window.addEventListener('pageshow', () => {
+  const selected = turmaSelect?.value;
+  atualizarTurmas();
+  if (selected && [...turmaSelect.options].some(o => o.value === selected)) turmaSelect.value = selected;
 });
 
 /* Menu mobile — sem animações de entrada. */
