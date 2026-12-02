@@ -48,6 +48,7 @@
 
   <!-- Menu lateral -->
   <nav id="sidebar" class="sidebar" aria-label="Navegação da turma">
+<div class="turma-sidebar-brand"><img src="/assets/ete-logo.svg" alt="ETE" width="116" height="53"><strong>Professor Antônio Farias</strong><span>Portal das turmas</span></div>
     <span class="sidebar-label">Navegação</span>
     <a href="/index.html">
       <svg class="icone-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -127,10 +128,9 @@
   <header class="topo">
     <button id="menuBtn" class="menu-btn" title="Abrir menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 
-    <div>
-      <div class="breadcrumb">ETE Professor Antônio Farias / Calendário</div>
+    <div class="turma-brand"><a class="turma-logo" href="/" aria-label="Portal da ETE Professor Antônio Farias"><img src="/assets/ete-logo.svg" alt="ETE Escola Técnica Estadual" width="90" height="42"></a><div class="turma-brand-copy"><div class="breadcrumb">ETE Professor Antônio Farias / Calendário</div>
       <h1 id="titulo-turma">3º Ano A</h1>
-    </div>
+    </div></div>
 
     <div class="topo-acoes">
       <button id="btn-editar" disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>Editar</button>
@@ -147,11 +147,11 @@
   </section>
 
   <!-- Controle de mês -->
-  <div class="controle-mes">
+  <div class="agenda-toolbar"><div class="agenda-heading"><span>ORGANIZAÇÃO ESCOLAR</span><h2>Calendário da turma</h2><p>Selecione um dia para consultar atividades e anotações.</p></div><div class="controle-mes">
     <button id="mes-anterior" title="Mês anterior">◀</button>
     <span id="mes-ano"></span>
     <button id="mes-proximo" title="Próximo mês">▶</button>
-  </div>
+  </div></div>
 
   <!-- Calendário -->
   <main>

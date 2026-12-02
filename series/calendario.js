@@ -613,7 +613,7 @@ function renderizarCalendario() {
 
   mesAnoSpan.textContent = dataAtual.toLocaleDateString("pt-BR", {
     month: "long", year: "numeric"
-  });
+  }).replace(/^./u, letra => letra.toLocaleUpperCase("pt-BR"));
 
   const ultimoDia = new Date(ano, mes + 1, 0).getDate();
   const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
@@ -666,13 +666,18 @@ function renderizarCalendario() {
           <span class="numero">${dia}</span><span class="dia-semana-mobile">${data.toLocaleDateString("pt-BR", {weekday:"long"})}</span>
           <span class="dia-dot" title="Este dia tem anotação ou matéria marcada"></span>
           <span class="hoje-badge">hoje</span>
-          <button class="btn-detalhes" data-dia="${dataISO}" aria-label="Ver detalhes de ${dia} de ${mesAnoSpan.textContent}" title="Ver detalhes do dia">＋</button>
+          <button class="btn-detalhes" data-dia="${dataISO}" aria-label="Ver detalhes de ${dia} de ${mesAnoSpan.textContent}" title="Ver detalhes do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         <div class="dia-chips">${chipsHTML}</div>
         ${notaHTML}
         <textarea data-dia="${dataISO}" disabled placeholder="" style="display:none"></textarea>
       `;
 
+      div.addEventListener("click", (event) => {
+        if (!event.target.closest("button, a, input, textarea, select, label")) {
+          abrirPainel(dataISO);
+        }
+      });
       diasContainer.appendChild(div);
     }
   }

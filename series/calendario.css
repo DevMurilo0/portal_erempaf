@@ -2410,3 +2410,129 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--red-brigh
     overflow-wrap: anywhere;
   }
 }
+
+
+/* ETE | Agenda acadêmica — sistema de superfícies e acentos por turma.
+   As cores originais de cada :root permanecem intactas. */
+body {
+  --class-hue: var(--red-deep, #7f1d1d);
+  --red-main: color-mix(in srgb, var(--class-hue) 66%, #c4c9d2);
+  --red-mid: color-mix(in srgb, var(--class-hue) 76%, #9299a4);
+  --red-bright: color-mix(in srgb, var(--class-hue) 32%, #f5f6fa);
+  --red-glow: color-mix(in srgb, var(--class-hue) 17%, transparent);
+  --bg-root: color-mix(in srgb, #14171c 94%, var(--class-hue));
+  --bg-dark: color-mix(in srgb, #1c2026 91%, var(--class-hue));
+  --bg-card: color-mix(in srgb, #20252c 92%, var(--class-hue));
+  --bg-card2: color-mix(in srgb, #292e36 87%, var(--class-hue));
+  --bg-hover: color-mix(in srgb, #2b3039 84%, var(--class-hue));
+  --border: color-mix(in srgb, #424954 76%, var(--class-hue));
+  --border-lg: color-mix(in srgb, #626975 66%, var(--class-hue));
+  --text-primary: #f3f5f8;
+  --text-secondary: #d0d4dc;
+  --text-muted: #a7aeb9;
+  --shadow-card: 0 12px 30px #080b111f;
+  --workspace: min(1440px, calc(100% - 64px));
+  background: var(--bg-root);
+  background-image: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--class-hue) 12%, transparent), transparent 44%);
+  color-scheme: dark;
+  font-size: 14px;
+}
+header.topo {
+  padding: 18px max(32px, calc((100vw - 1440px)/2));
+  gap: 18px;
+  min-height: 86px;
+  background: var(--bg-dark);
+  border-top: 3px solid var(--red-main);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 8px 26px #080b111a;
+}
+.turma-brand { display:flex;align-items:center;gap:18px;min-width:0; }
+.turma-logo { display:grid;place-items:center;padding:6px 9px;background:#f1f3f6;border-radius:6px;flex:none; }
+.turma-logo img { display:block;width:90px;height:auto; }
+.turma-brand-copy { min-width:0; }
+.turma-brand-copy .breadcrumb {font:500 10px/1.45 var(--font-main);letter-spacing:0;color:var(--text-muted);margin-bottom:5px}
+#titulo-turma {font-size:clamp(19px,2.2vw,27px);line-height:1.2;font-weight:700;letter-spacing:-.04em}
+.menu-btn {width:43px;height:43px;padding:0;display:grid;place-items:center;background:var(--bg-card2);border-color:var(--border);border-radius:8px}
+.menu-btn:hover {background:var(--bg-hover);border-color:var(--red-main)}
+.topo-acoes button,#btn-notif {border-radius:8px;min-height:42px}
+#btn-editar,#btn-salvar,#btn-login,.btn-painel-salvar {background:var(--red-bright);color:#15191f;box-shadow:none}
+#btn-editar:hover:not(:disabled),#btn-salvar:hover:not(:disabled),#btn-login:hover:not(:disabled),.btn-painel-salvar:hover:not(:disabled){background:#f5f6fa;color:#15191f}
+#btn-notif.notif-ativo {background:var(--bg-card2);color:var(--red-bright);border-color:var(--border-lg)}
+.sidebar {padding-top:20px;overflow-y:auto;background:var(--bg-dark)}
+.sidebar .turma-sidebar-brand {display:grid;gap:6px;padding:16px 20px 20px;border-bottom:1px solid var(--border)}
+.turma-sidebar-brand img {width:104px;height:auto;background:#f1f3f6;padding:6px;border-radius:6px}
+.turma-sidebar-brand strong {font-size:13px;line-height:1.4;color:var(--text-primary)}
+.turma-sidebar-brand span {font-size:11px;color:var(--text-muted)}
+.avisos,.agenda-toolbar {width:var(--workspace);max-width:1440px;margin-inline:auto}
+.avisos {
+  margin-top:28px;margin-bottom:28px;padding:20px 22px;
+  background:var(--bg-dark);border:1px solid var(--border);
+  border-left:3px solid var(--red-main);border-radius:12px;
+  box-shadow:var(--shadow-card);
+}
+.avisos-header {margin-bottom:12px}
+.avisos h2 {font:700 13px/1.4 var(--font-main);letter-spacing:.025em;color:var(--red-bright)}
+.importantes-tabs {background:var(--bg-root);border-color:var(--border);border-radius:8px;padding:3px;margin-bottom:12px}
+.importantes-tab {border-radius:5px;font-size:12px;min-height:34px}
+.importantes-tab.active {color:#15191f;background:var(--red-bright);box-shadow:none}
+#campo-avisos {min-height:55px;line-height:1.65;resize:vertical;color:var(--text-primary);font-size:14px}
+#campo-avisos:disabled {resize:none;opacity:1;-webkit-text-fill-color:var(--text-primary)}
+#campo-avisos::placeholder {color:var(--text-muted);font-style:normal;opacity:1;-webkit-text-fill-color:var(--text-muted)}
+.agenda-toolbar {display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:0;margin-bottom:16px}
+.agenda-heading {min-width:0}
+.agenda-heading>span {display:block;color:var(--red-bright);font:600 10px/1.3 var(--font-main);letter-spacing:.1em;margin-bottom:6px}
+.agenda-heading h2 {color:var(--text-primary);font-size:clamp(21px,2.6vw,29px);letter-spacing:-.045em;line-height:1.2;margin-bottom:6px}
+.agenda-heading p {font-size:12px;color:var(--text-muted)}
+.agenda-toolbar .controle-mes {display:flex;flex:0 0 auto;align-items:center;gap:8px;max-width:none;width:310px;margin:0;padding:4px;background:var(--bg-dark);border-radius:9px;box-shadow:none}
+.controle-mes button {display:grid;place-items:center;width:42px;height:40px;padding:0;border-radius:6px;flex:none;color:var(--text-secondary)}
+.controle-mes button svg {width:20px;height:20px}
+.controle-mes button:hover {background:var(--bg-hover);color:var(--red-bright)}
+#mes-ano {font-size:14px;letter-spacing:-.02em;text-transform:none}
+main {width:var(--workspace);max-width:1440px;margin:0 auto;padding:0}
+.calendario-wrap {border-radius:12px;background:var(--bg-dark);box-shadow:var(--shadow-card)}
+.calendario .cabecalho span {font:600 11px/1.4 var(--font-main);text-transform:uppercase;letter-spacing:.08em;background:var(--bg-dark);color:var(--text-secondary);padding:15px 8px}
+.dias .dia {background:var(--bg-card);min-height:116px;padding:12px;gap:9px;cursor:pointer;transition:background-color .16s;position:relative}
+.dias .dia:hover {background:var(--bg-hover)}
+.dias .dia.vazio {background:var(--bg-root);opacity:1;cursor:default}
+.dias .dia.tem-conteudo {background:color-mix(in srgb,var(--bg-card) 90%,var(--class-hue))}
+.dias .dia.hoje {background:color-mix(in srgb,var(--bg-card) 86%,var(--class-hue));box-shadow:inset 0 0 0 2px var(--red-main);border-color:var(--border)!important}
+.dias .dia .topo-dia {display:flex;align-items:center;gap:5px}
+.dias .numero {font:700 15px/1.4 var(--font-main);letter-spacing:-.03em;color:var(--text-primary)}
+.dias .dia.hoje .numero {color:var(--red-bright)}
+.dias .hoje-badge {font:600 9px/1.35 var(--font-main);background:var(--red-bright);color:#15191f;padding:3px 6px;border-radius:5px}
+.dias .btn-detalhes {margin-left:auto;display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;border-radius:5px;border:1px solid var(--border);color:var(--text-muted);background:var(--bg-dark)}
+.dias .btn-detalhes svg {display:block;width:15px;height:15px}
+.dias .btn-detalhes:hover {color:var(--red-bright);border-color:var(--red-main);background:var(--bg-hover)}
+.dias .dia-dot {width:7px;height:7px;margin-left:0;flex:none;background:var(--red-bright);box-shadow:none}
+.dias .chip-materia {background:var(--bg-card2);border-color:var(--border);border-left-color:var(--red-main);font:500 11px/1.45 var(--font-main)}
+.dias .dia-nota-preview {font-size:11px;line-height:1.5;color:var(--text-secondary)}
+.login-box,.painel-conteudo {background:var(--bg-dark);border:1px solid var(--border-lg);box-shadow:0 22px 72px #080b1180}
+.login-box input,#campo-detalhes,.link-importante-editor,.link-importante-campos input {background:var(--bg-root);border-color:var(--border-lg)}
+.painel-header,.painel-tabs {background:var(--bg-dark)}
+.tab-btn.active {background:var(--bg-card2);color:var(--red-bright);border-bottom-color:var(--red-main)}
+.materia-item.checked {background:var(--bg-card2);border-color:var(--red-main)}
+.historico {width:var(--workspace);max-width:1440px;background:var(--bg-dark);border-left-color:var(--red-main);box-shadow:var(--shadow-card)}
+.link-importante-card {background:var(--bg-card)}
+@media(max-width:900px){body{--workspace:calc(100% - 36px)}header.topo{padding-inline:18px;gap:12px}.turma-brand{gap:12px}.turma-logo img{width:75px}.turma-brand-copy .breadcrumb{font-size:9px}}
+@media(max-width:600px){
+ body{--workspace:calc(100% - 20px)}
+ header.topo{display:grid;grid-template-columns:auto minmax(0,1fr);padding:10px 12px;gap:10px}
+ .turma-brand{gap:9px}.turma-logo{padding:4px 6px}.turma-logo img{width:62px}
+ .turma-brand-copy .breadcrumb{font-size:9px;margin-bottom:2px}
+ #titulo-turma{font-size:20px}
+ .topo-acoes{grid-column:1/-1;display:flex;justify-content:flex-end;width:100%;gap:6px}
+ .topo-acoes button,#btn-notif{width:auto;min-width:0;min-height:42px;flex:1;padding:7px 8px}
+ .avisos{margin:16px auto 20px;padding:14px 13px}
+ .agenda-toolbar{display:grid;gap:12px;margin-bottom:12px}
+ .agenda-heading h2{font-size:22px}.agenda-heading p{font-size:11px}
+ .agenda-toolbar .controle-mes{width:100%;margin:0}
+ .calendario-wrap{border-radius:9px}
+ .calendario .cabecalho span{font-size:10px;padding:11px 2px}
+ .dias .dia,.dias .dia.vazio{min-height:78px;padding:7px 4px;gap:4px;cursor:default}
+ .dias .numero{font-size:12px}
+ .dias .hoje-badge{font-size:7px;padding:2px 3px}
+ .dias .btn-detalhes{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;opacity:0;z-index:3;margin:0}
+ .dias .chip-materia{font-size:8px;padding:2px 3px}
+ .historico{margin:20px auto 30px}
+}
+@media(max-width:360px){.turma-logo img{width:48px}.turma-brand{gap:6px}.turma-brand-copy .breadcrumb{font-size:8px}}
