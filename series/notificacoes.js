@@ -93,7 +93,7 @@ async function garantirCanalPush() {
             const dados = payload?.data || {};
             if (Notification.permission !== "granted" || !registrationAtual) return;
 
-            const titulo = dados.title || "ETE Professor Antônio Farias";
+            const titulo = dados.title || "ETEPAF — Escola Técnica Estadual Professor Antônio Farias";
             const opcoes = {
                 body: dados.body || "",
                 icon: dados.icon || "/logo.png",

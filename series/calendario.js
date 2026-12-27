@@ -1461,7 +1461,7 @@ if (menuBtn && sidebar && sidebarOverlay) {
     nav.append(section);
   });
   const foot=document.createElement('div');foot.className='turma-menu-foot';
-  foot.textContent='ETE Professor Antônio Farias · Portal do estudante';
+  foot.textContent='ETEPAF · Portal do estudante';
   sidebar.replaceChildren(head,nav,foot);
   menuBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
   sidebar.setAttribute('aria-hidden','true'); sidebar.inert=true;
