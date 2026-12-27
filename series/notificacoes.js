@@ -20,7 +20,8 @@ const API_URL = "https://erempaf-backend.vercel.app/api";
 
 let SALA_ID;
 let LOCAL_KEY;
-const DEVICE_ID_KEY = "erempaf_device_id";
+const DEVICE_ID_KEY = "etepaf_device_id";
+const LEGACY_DEVICE_ID_KEY = "erempaf_device_id";
 
 let tokenAtual = null;
 let registrationAtual = null;
@@ -37,11 +38,17 @@ function definirConteudoBotao(btn, texto) {
 function obterDeviceId() {
     let id = localStorage.getItem(DEVICE_ID_KEY);
     if (!id) {
+        // Preserve the existing device identity while migrating the local key.
+        id = localStorage.getItem(LEGACY_DEVICE_ID_KEY);
+        if (id) localStorage.setItem(DEVICE_ID_KEY, id);
+    }
+    if (!id) {
         id = crypto.randomUUID
             ? crypto.randomUUID()
             : `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`;
         localStorage.setItem(DEVICE_ID_KEY, id);
     }
+    if (localStorage.getItem(LEGACY_DEVICE_ID_KEY)) localStorage.removeItem(LEGACY_DEVICE_ID_KEY);
     return id;
 }
 
@@ -234,7 +241,12 @@ async function sincronizarInscricaoExistente(btn) {
 
 export function initNotificacoes(turma) {
     SALA_ID = turma;
-    LOCAL_KEY = `erempaf_notif_${turma}`;
+    LOCAL_KEY = `etepaf_notif_${turma}`;
+    const legacyLocalKey = `erempaf_notif_${turma}`;
+    if (localStorage.getItem(LOCAL_KEY) === null && localStorage.getItem(legacyLocalKey) !== null) {
+        localStorage.setItem(LOCAL_KEY, localStorage.getItem(legacyLocalKey));
+    }
+    localStorage.removeItem(legacyLocalKey);
 
     const acoes = document.querySelector(".topo-acoes");
     if (!acoes || document.getElementById("btn-notif")) return;

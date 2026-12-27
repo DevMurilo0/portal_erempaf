@@ -1,6 +1,6 @@
-# Portal ETE Professor Antônio Farias
+# Portal ETEPAF — Escola Técnica Estadual Professor Antônio Farias
 
-Portal institucional e escolar da **Escola Técnica Estadual Professor Antônio Farias (antiga EREMPAF)**, em Gravatá — PE.
+Portal institucional e escolar da **Escola Técnica Estadual Professor Antônio Farias (ETEPAF)**, em Gravatá — PE.
 
 O projeto reúne a apresentação institucional da escola e um portal por turma para apoiar a rotina dos estudantes com calendário, avisos, links importantes, anotações, matérias, fotos, notificações e histórico de alterações.
 
@@ -14,6 +14,8 @@ O projeto reúne a apresentação institucional da escola e um portal por turma 
 - **Repositório do backend:** https://github.com/DevMurilo0/erempaf-backend
 
 A aplicação continua propositalmente simples: **HTML, CSS e JavaScript nativo**, sem React, Vite ou framework de frontend.
+
+> Os endereços atuais de hospedagem e os identificadores do Firebase e do backend ainda preservam o slug anterior por compatibilidade. Eles não devem ser renomeados sem migrar os serviços correspondentes.
 
 ## Arquitetura
 
@@ -50,7 +52,7 @@ O frontend não recebe credenciais administrativas do Firebase. Operações sens
 
 ### Página institucional
 
-A Home apresenta a ETE Professor Antônio Farias e concentra acessos para:
+A Home apresenta a ETEPAF — Escola Técnica Estadual Professor Antônio Farias — e concentra acessos para:
 
 - Portal das turmas
 - Cardápio

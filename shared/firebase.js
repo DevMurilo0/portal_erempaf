@@ -5,7 +5,7 @@ const local = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLS
 const firebaseConfig = {
   apiKey: local ? 'demo-key' : 'AIzaSyDgMBfsuR66vQiz5hG5F2OkhiTE_H1ZCTk',
   authDomain: 'portal-erempaf.firebaseapp.com',
-  projectId: local ? 'demo-erempaf' : 'portal-erempaf',
+  projectId: local ? 'demo-etepaf' : 'portal-erempaf',
   messagingSenderId: '124907592592', appId: '1:124907592592:web:a9de2e6959a768c7d4b115'
 };
 const defaultApp = getApps().find(a => a.name === '[DEFAULT]') || initializeApp(firebaseConfig);

@@ -1,10 +1,10 @@
 {
-  "name": "portal-erempaf",
+  "name": "portal-etepaf",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node tests/unit.test.js",
-    "test:rules": "npx -y firebase-tools@15.29.0 emulators:exec --project demo-erempaf --only firestore \"node --test tests/rules.test.js\"",
+    "test:rules": "npx -y firebase-tools@15.29.0 emulators:exec --project demo-etepaf --only firestore \"node --test tests/rules.test.js\"",
     "test:browser": "node tests/browser.mjs",
     "serve": "python3 -m http.server 8000"
   },
